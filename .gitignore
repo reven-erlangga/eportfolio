@@ -22,3 +22,6 @@ node_modules/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# local prod zips (never commit)
+*.zip

@@ -8,16 +8,13 @@ import { Categories } from './collections/Categories'
 import { Experiences } from './collections/Experiences'
 import { Media } from './collections/Media'
 import { Messages } from './collections/Messages'
-import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { Projects } from './collections/Projects'
 import { Skills } from './collections/Skills'
 import { Testimonials } from './collections/Testimonials'
 import { Users } from './collections/Users'
-import { Footer } from './Footer/config'
 import { Homepage } from './globals/Homepage'
 import { SiteSettings } from './globals/SiteSettings'
-import { Header } from './Header/config'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
@@ -107,9 +104,9 @@ export default buildConfig({
       connectionString: process.env.DATABASE_URL || '',
     },
   }),
-  collections: [Pages, Posts, Media, Categories, Users, Skills, Projects, Experiences, Testimonials, Messages],
+  collections: [Posts, Media, Categories, Users, Skills, Projects, Experiences, Testimonials, Messages],
   cors: [getServerSideURL()].filter(Boolean),
-  globals: [Header, Footer, SiteSettings, Homepage],
+  globals: [SiteSettings, Homepage],
   plugins: [
     ...plugins,
     ...(cloudinaryEnabled

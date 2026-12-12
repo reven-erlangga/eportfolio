@@ -1,9 +1,9 @@
-import * as migration_20261212_101636 from './20261212_101636';
+import * as migration_20261212_125711 from './20261212_125711';
 
 export const migrations = [
   {
-    up: migration_20261212_101636.up,
-    down: migration_20261212_101636.down,
-    name: '20261212_101636'
+    up: migration_20261212_125711.up,
+    down: migration_20261212_125711.down,
+    name: '20261212_125711'
   },
 ];
