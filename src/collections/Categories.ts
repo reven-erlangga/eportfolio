@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
+import { slugifyLocalized } from '../fields/slugifyLocalized'
 import { slugField } from 'payload'
 
 export const Categories: CollectionConfig = {
@@ -19,10 +20,12 @@ export const Categories: CollectionConfig = {
     {
       name: 'title',
       type: 'text',
+      localized: true,
       required: true,
     },
     slugField({
       position: undefined,
+      slugify: slugifyLocalized,
     }),
   ],
 }

@@ -1,0 +1,72 @@
+{
+  "nav": {
+    "home": "Beranda",
+    "projects": "Proyek",
+    "about": "Tentang",
+    "blog": "Blog",
+    "contact": "Kontak"
+  },
+  "home": {
+    "featuredProjects": "Proyek pilihan",
+    "viewAllProjects": "Lihat semua proyek",
+    "experience": "Pengalaman",
+    "skills": "Keahlian",
+    "testimonials": "Kata klien",
+    "latestPosts": "Tulisan terbaru",
+    "viewAllPosts": "Lihat semua tulisan",
+    "ctaTitle": "Punya proyek dalam pikiran?",
+    "ctaSubtitle": "Ceritakan — biasanya saya balas dalam 1-2 hari.",
+    "ctaButton": "Hubungi saya"
+  },
+  "projects": {
+    "title": "Proyek",
+    "subtitle": "Karya pilihan — produk nyata, hasil nyata.",
+    "viewCase": "Lihat studi kasus",
+    "demo": "Demo live",
+    "code": "Source code",
+    "role": "Peran",
+    "year": "Tahun",
+    "stack": "Tech stack",
+    "highlights": "Sorotan",
+    "back": "Semua proyek",
+    "empty": "Belum ada proyek."
+  },
+  "about": {
+    "title": "Tentang",
+    "experience": "Pengalaman",
+    "skills": "Keahlian & tools",
+    "downloadCV": "Unduh CV",
+    "present": "Sekarang"
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Catatan soal membangun aplikasi web yang cepat.",
+    "readMore": "Baca selengkapnya",
+    "back": "Semua tulisan",
+    "empty": "Belum ada tulisan.",
+    "related": "Tulisan terkait"
+  },
+  "contact": {
+    "title": "Kontak",
+    "subtitle": "Ceritakan tentang proyekmu.",
+    "name": "Nama",
+    "email": "Email",
+    "subject": "Subjek",
+    "message": "Pesan",
+    "send": "Kirim pesan",
+    "sending": "Mengirim…",
+    "success": "Pesan terkirim! Saya akan segera membalas.",
+    "error": "Ada yang salah. Coba lagi atau email saya langsung.",
+    "namePlaceholder": "Namamu",
+    "emailPlaceholder": "kamu@example.com",
+    "subjectPlaceholder": "Tanya proyek",
+    "messagePlaceholder": "Halo Alex, saya mau bikin…"
+  },
+  "footer": {
+    "rights": "Hak cipta dilindungi.",
+    "builtWith": "Dibuat dengan Next.js + Payload CMS"
+  },
+  "common": {
+    "availableForWork": "Siap kerja"
+  }
+}

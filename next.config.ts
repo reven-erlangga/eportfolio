@@ -33,6 +33,9 @@ const nextConfig: NextConfig = {
           protocol: url.protocol.replace(':', '') as 'http' | 'https',
         }
       }),
+      // Portfolio: seed images + future Cloudinary CDN
+      { protocol: 'https', hostname: 'picsum.photos' },
+      { protocol: 'https', hostname: 'res.cloudinary.com' },
     ],
   },
   webpack: (webpackConfig) => {

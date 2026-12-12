@@ -1,5 +1,7 @@
-import PageTemplate, { generateMetadata } from './[slug]/page'
+import { redirect } from 'next/navigation'
 
-export default PageTemplate
-
-export { generateMetadata }
+// The proxy normally redirects `/` to `/<locale>` before this renders.
+// This is only a fallback.
+export default function RootPage() {
+  redirect('/en')
+}

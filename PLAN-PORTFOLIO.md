@@ -268,29 +268,35 @@ Route admin: `localhost:3000/admin` (dev), `domainkamu.com/admin` (prod).
 ## 10. Fase Pengerjaan (checklist eksekusi)
 
 **Fase 0 — Setup (0.5 hari)**
-- [ ] Install Postgres lokal + buat DB
-- [ ] Scaffold Payload + jalan di localhost:3000/admin
-- [ ] Git init + `.env.example` + gitignore uploads
+- [x] Install Postgres lokal + buat DB (`portfolio` di 127.0.0.1:5432, via EnvKit Postgres)
+- [x] Scaffold Payload 3.96 + Next 16 + jalan di localhost:3000/admin
+- [x] Git init + `.env.example` + hapus file Docker bawaan template
 
 **Fase 1 — CMS Schema (1-2 hari)**
-- [ ] Collections: Media, Skills, Projects, Experiences, Testimonials, Categories, Posts, Messages
-- [ ] Globals: SiteSettings, Homepage (+ Navigation/Footer)
-- [ ] Access control + `migrate:create` + seed 2-3 dummy data
+- [x] Collections: Media, Skills, Projects, Experiences, Testimonials, Categories, Posts, Messages (+ Users, Pages bawaan)
+- [x] Globals: SiteSettings, Homepage (+ Header/Footer bawaan)
+- [x] Localization `en` (default) + `id` di semua field teks; fix `slugField()` crash untuk field localized (`slugifyLocalized`)
+- [x] Cloudinary adapter kondisional (aktif kalau kredensial ada, fallback local disk)
+- [x] Seed bilingual EN/ID: 8 skills, 2 experiences, 2 testimonials, 3 projects, 2 posts, globals (script `scripts/seed-portfolio.ts`)
+- [x] Ditemukan & didokumentasikan: Local API + localized field harus pakai param `locale` eksplisit (objek `{en,id}` tanpa locale ke-double-encode)
 
 **Fase 2 — Frontend Publik (2-4 hari)**
-- [ ] Layout global (Navbar/Footer/Theme) + Home
-- [ ] Projects list + detail slug
-- [ ] About (timeline) + Contact form + API route
-- [ ] Blog list + detail (bisa Fase 3 kalau mau cepat launching)
+- [x] Routing `proxy.ts` + segmen `[lang]` (`/en`, `/id`), dictionaries EN/ID, redirect otomatis dari Accept-Language
+- [x] Layout: SiteHeader (nav, locale switcher, theme toggle, mobile menu) + SiteFooter (socials, email)
+- [x] Home (hero, stats, featured projects, skills, timeline, testimoni, blog terbaru, CTA) + Projects + detail + About + Blog + detail + Contact + API `/api/contact` (honeypot, validasi)
+- [x] Minimalis + aksen kuning (`--color-brand`), light/dark via Theme provider
+- [x] `tsc --noEmit` bersih; semua route 200 EN+ID
 
 **Fase 3 — Polish (1 hari)**
-- [ ] SEO, sitemap, OG, 404/loading, responsive HP, dark mode
-- [ ] Lighthouse pass + hapus animasi berat
+- [x] Tema sticky-note: base kuning (`--background` light), kartu warm-white, aksen teks `brandink` (amber tua di light / kuning terang di dark), dark mode tetap gelap
+- [x] Responsive: header + hamburger menu, grid stack di mobile, stats mengecil di HP (`text-2xl md:text-3xl`)
+- [ ] Lighthouse pass di HP + desktop
+- [ ] Ganti konten dummy (nama, foto, proyek asli) dari `/admin`
+- [ ] Upload CV PDF ke Media + pasang di Site Settings (tombol Download CV)
+- [ ] next-sitemap config masih bawaan template (sitemap `pages/posts` lama) — sesuaikan ke route `[lang]`
 
-**Fase 4 — Prod (0.5-1 hari)**
-- [ ] Neon DB + R2 bucket + Vercel project + env vars
-- [ ] Migrate prod + create admin + isi konten asli
-- [ ] Test: upload gambar, submit kontak, cek kecepatan
+**Fase 4 — Prod (ditunda sesuai request)**
+- [ ] Neon/Supabase + R2/Blob/Vercel + env vars + migrate + isi konten
 
 **Total estimasi kasar: 5-8 hari kerja santai (1 orang).**
 
