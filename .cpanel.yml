@@ -1,0 +1,10 @@
+---
+# cPanel Git Version Control deployment config.
+# Copies the repo working tree to the domain document root.
+# Untracked files already in the docroot (vendor/, .env) are preserved
+# because rsync runs WITHOUT --delete.
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html/
+    - /usr/bin/rsync -a --exclude='.git/' --exclude='.cpanel.yml' ./ $DEPLOYPATH
+    - /bin/chmod -R 775 $DEPLOYPATH/writable
